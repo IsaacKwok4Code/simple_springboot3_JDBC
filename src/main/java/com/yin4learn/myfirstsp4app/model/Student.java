@@ -1,4 +1,4 @@
-package com.yin4learn.myfirstsp4app.model.entity;
+package com.yin4learn.myfirstsp4app.model;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
