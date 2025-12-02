@@ -68,21 +68,22 @@ public class StudentDao {
     }
 
     public Student getStudentById(int studentNumber) {
-        Student student = new Student();
         try (Connection connection = dataSource.getConnection();
              PreparedStatement ps = connection.prepareStatement(fetchstudentById))
         {
              ps.setInt(1, studentNumber);
             try (ResultSet rs = ps.executeQuery()) {
                 if (rs.next()) {
+                    Student student = new Student();
                     student.setStudent_number(rs.getInt("student_number"));
                     student.setName(rs.getString("name"));
                     student.setMarks(rs.getInt("marks"));
+                    return student;
                 }
             }
         } catch (SQLException e) {
             e.printStackTrace();
         }
-        return student;
+        return null;
     }
 }
